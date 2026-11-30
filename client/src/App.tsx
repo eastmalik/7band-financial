@@ -4,6 +4,7 @@ import { Route, Switch, useLocation } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import SiteGuide from "./components/SiteGuide";
+import PageMeta from "./components/PageMeta";
 import { ViewModeProvider } from "./contexts/ViewModeContext";
 import { SimpleGameMap, SimpleHome, SimpleLesson, SimpleLifetimeLOC } from "./pages/SimpleViews";
 import SimpleAbout from "./pages/SimpleAboutReplacement";
@@ -57,6 +58,7 @@ function App() {
         <ViewModeProvider>
           <TooltipProvider>
             <Toaster />
+            <PageMeta />
             <SiteChrome />
             <Router />
           </TooltipProvider>
