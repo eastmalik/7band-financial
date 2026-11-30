@@ -1,0 +1,50 @@
+{
+  "site": "https://www.7bandfinancialagency.com",
+  "image": "/og-image.png",
+  "pages": {
+    "/": {
+      "title": "7Band Financial Agency | Life Insurance with Malik East",
+      "description": "Licensed life insurance agent Malik East helps families understand permanent life insurance, cash value and beneficiary planning in plain language. Book a free 30-minute strategy session."
+    },
+    "/lifetime-loc": {
+      "title": "Lifetime LOC: How Cash-Value Life Insurance Works | 7Band",
+      "description": "How cash value, policy loans and policy design work in permanent life insurance, with the costs, risks and trade-offs explained honestly."
+    },
+    "/lesson-1": {
+      "title": "Lesson 1: Uninterrupted Compounding | 7Band Financial Agency",
+      "description": "How cash value, policy loans and collateral are commonly discussed in a permanent life insurance strategy, and what to watch for."
+    },
+    "/lesson-2": {
+      "title": "Lesson 2: Design Decides Everything | 7Band Financial Agency",
+      "description": "Why policy structure, funding strategy and suitability deserve more than a quick sales conversation."
+    },
+    "/lesson-3": {
+      "title": "Lesson 3: Using the Line | 7Band Financial Agency",
+      "description": "What it means to compare a life insurance policy loan with other sources of capital, including interest and repayment."
+    },
+    "/lesson-4": {
+      "title": "Lesson 4: Honest Answers About IUL | 7Band Financial Agency",
+      "description": "The questions to ask before deciding whether an indexed universal life (IUL) strategy fits: fees, caps, loans and requirements."
+    },
+    "/game-map": {
+      "title": "Your Financial Roadmap | 7Band Financial Agency",
+      "description": "Assess, build, protect: a step-by-step way to find your next financial move, from credit and cash flow to life insurance and legacy."
+    },
+    "/about": {
+      "title": "About Malik East, Licensed Life Insurance Agent | 7Band",
+      "description": "Meet Malik East, founder of 7Band Financial Agency: a licensed life insurance agent who explains the whole picture before the policy."
+    },
+    "/the-book": {
+      "title": "The American Money Tree by Malik East | 7Band",
+      "description": "A plain-language owner's manual for indexed universal life insurance: how it works, what it costs, who it suits and what can go wrong."
+    },
+    "/privacy-policy": {
+      "title": "Privacy Policy | 7Band Financial Agency",
+      "description": "How 7Band Financial Agency collects, uses and protects your information, including text message consent."
+    },
+    "/terms-and-conditions": {
+      "title": "Terms & Conditions | 7Band Financial Agency",
+      "description": "The terms for using 7bandfinancialagency.com, booking a strategy session and receiving text messages from 7Band Financial Agency."
+    }
+  }
+}
