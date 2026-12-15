@@ -12,13 +12,14 @@
  * - If a page's HTML file already exists (for example one written by
  *   seo-pages.mjs with its own title), the text is added to that file.
  * - With --llms, also writes llms.txt: the intro file, then every page's
- *   title, address and description.
+ *   title, address and description. A route written as "!/page" is saved
+ *   but left out of llms.txt (thank-you pages and the like).
  * - Browser: CHROME_PATH if set, else the Google Chrome that GitHub's
  *   Ubuntu runners include.
  */
-import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
-import { extname, join, normalize } from "node:path";
+import { dirname, extname, join, normalize } from "node:path";
 import { chromium } from "playwright-core";
 
 const args = process.argv.slice(2);
@@ -30,7 +31,7 @@ while (args.length) {
   const a = args.shift();
   if (a === "--site") site = args.shift().replace(/\/$/, "");
   else if (a === "--llms") llms = args.shift();
-  else routes.push(a);
+  else routes.push(a.startsWith("!") ? { route: a.slice(1), list: false } : { route: a, list: true });
 }
 if (!out || !site || !routes.length) {
   console.error("usage: prerender.mjs <outDir> --site <url> [--llms intro.md] <route>...");
@@ -68,6 +69,9 @@ const browser = await chromium.launch({
   args: ["--no-sandbox"],
 });
 const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+// Only the site's own files load. Outside services (booking forms, video,
+// fonts) keep connections open forever and aren't saved into the page anyway.
+await context.route(/^https?:\/\/(?!127\.0\.0\.1[:/])/, (r) => r.abort());
 // Keep first-visit pop-ups (welcome cards) out of the saved copy.
 await context.addInitScript(() => {
   window.__PRERENDER__ = true;
@@ -78,20 +82,24 @@ await context.addInitScript(() => {
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const pristineTitle = pristine.match(/<title>([^<]*)<\/title>/)?.[1] ?? "";
+const pristineDesc = pristine.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? "";
 const pages = [];
 const errors = [];
 
-for (const route of routes) {
+for (const { route, list } of routes) {
   const page = await context.newPage();
   page.on("pageerror", (e) => errors.push(`${route}: ${e.message}`));
-  await page.goto(base + route, { waitUntil: "networkidle", timeout: 60000 });
-  await page.waitForTimeout(400);
+  await page.goto(base + route, { waitUntil: "load", timeout: 60000 });
+  await page.waitForLoadState("networkidle", { timeout: 10000 }).catch(() => {});
+  await page.waitForTimeout(600);
   const snap = await page.evaluate(() => {
     const root = document.getElementById("root").cloneNode(true);
     // Embedded forms and scripts load again when the app starts; don't save them twice.
     root.querySelectorAll("script, iframe, noscript").forEach((n) => n.remove());
     const desc = document.querySelector('meta[name="description"]')?.getAttribute("content") ?? "";
-    return { html: root.innerHTML, title: document.title, desc, words: root.textContent.trim().split(/\s+/).length };
+    // innerText of the live heading keeps line breaks as spaces ("of<br>Your").
+    const h1 = document.querySelector("#root h1")?.innerText.replace(/\s+/g, " ").trim() ?? "";
+    return { html: root.innerHTML, title: document.title, desc, h1, words: root.textContent.trim().split(/\s+/).length };
   });
   await page.close();
   if (snap.words < 20) throw new Error(`${route} rendered almost no text (${snap.words} words)`);
@@ -103,8 +111,11 @@ for (const route of routes) {
   if (snap.title && html.includes(`<title>${pristineTitle}</title>`) && snap.title !== pristineTitle) {
     html = html.replace(`<title>${pristineTitle}</title>`, `<title>${esc(snap.title)}</title>`);
   }
+  mkdirSync(dirname(target), { recursive: true });
   writeFileSync(target, html);
-  pages.push({ route, title: snap.title, desc: snap.desc, words: snap.words });
+  // Sites that use one title everywhere: name the page by its main heading in llms.txt.
+  const label = route !== "/" && snap.title === pristineTitle && snap.h1 ? snap.h1 : snap.title;
+  pages.push({ route, list, title: label, desc: snap.desc, words: snap.words });
   console.log(`  ${route.padEnd(28)} ${String(snap.words).padStart(5)} words  ${snap.title}`);
 }
 
@@ -114,6 +125,9 @@ server.close();
 if (llms) {
   const intro = readFileSync(llms, "utf8").trim();
   const list = pages
+    .filter((p) => p.list)
+    // A page that only repeats the home page's description gets none.
+    .map((p) => ({ ...p, desc: p.route !== "/" && p.desc === pristineDesc ? "" : p.desc }))
     .map((p) => `- [${p.title}](${site}${p.route === "/" ? "/" : p.route})${p.desc ? `: ${p.desc}` : ""}`)
     .join("\n");
   writeFileSync(join(out, "llms.txt"), `${intro}\n\n## Pages\n\n${list}\n`);
