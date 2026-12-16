@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "wouter";
-import { ArrowRight, BookOpen, Check, Menu, ShoppingCart, X } from "lucide-react";
+import { ArrowRight, BookOpen, Check, Download, FileText, Menu, ShoppingCart, Smartphone, X } from "lucide-react";
 import { BOOKING_URL, EVENT_LABEL, EVENT_URL } from "@/lib/links";
 import {
   BOOK_AUTHOR,
@@ -8,6 +8,8 @@ import {
   BOOK_CHAPTERS,
   BOOK_COVER,
   BOOK_DISCLOSURE,
+  BOOK_FREE_FORM_ID,
+  BOOK_FREE_FORM_URL,
   BOOK_GOOD_FIT,
   BOOK_PITCH,
   BOOK_POOR_FIT,
@@ -15,6 +17,36 @@ import {
   BOOK_SUBTITLE,
   BOOK_TITLE,
 } from "@/lib/book";
+
+const FORM_EMBED_SCRIPT = "https://link.msgsndr.com/js/form_embed.js";
+
+/** The three ways to read the book. Paperback and Kindle are both on Amazon. */
+const WAYS = [
+  {
+    tag: "Paperback",
+    title: "The printed book",
+    body: "Shipped by Amazon. Ten chapters, a glossary, and the questions to take into any meeting with any agent.",
+    cta: "Buy on Amazon",
+    href: BOOK_BUY_URL,
+    icon: <BookOpen size={22} />,
+  },
+  {
+    tag: "Kindle",
+    title: "The Kindle edition",
+    body: "Read it in the Kindle app on your phone, tablet or computer, or on a Kindle.",
+    cta: "Get it on Kindle",
+    href: BOOK_BUY_URL,
+    icon: <Smartphone size={22} />,
+  },
+  {
+    tag: "Digital copy · PDF · free",
+    title: "The free digital copy",
+    body: "The whole book as a PDF, free from Malik. Read it on a phone, a tablet or a computer, and keep it.",
+    cta: "Send me the digital copy",
+    href: "#digital",
+    icon: <FileText size={22} />,
+  },
+];
 
 function Kicker({ children }: { children: React.ReactNode }) {
   return (
@@ -26,6 +58,16 @@ function Kicker({ children }: { children: React.ReactNode }) {
 
 export default function SimpleBook() {
   const [menuOpen, setMenuOpen] = useState(false);
+
+  // GoHighLevel's helper script sizes the free-copy form to fit.
+  useEffect(() => {
+    if (!document.querySelector(`script[src="${FORM_EMBED_SCRIPT}"]`)) {
+      const script = document.createElement("script");
+      script.src = FORM_EMBED_SCRIPT;
+      script.async = true;
+      document.body.appendChild(script);
+    }
+  }, []);
 
   const navItems = [
     { href: "/", label: "Home" },
@@ -95,7 +137,7 @@ export default function SimpleBook() {
             <img src={BOOK_COVER} alt={`${BOOK_TITLE} — book cover`} className="w-full object-contain" />
           </div>
           <div>
-            <Kicker>Out now</Kicker>
+            <Kicker>The book is out</Kicker>
             <h1 className="font-display text-4xl font-black leading-[1.05] text-[#0b1f3a] sm:text-6xl">
               The American <span className="text-[#2563eb]">Money Tree</span>
             </h1>
@@ -107,12 +149,53 @@ export default function SimpleBook() {
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a href={BOOK_BUY_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 bg-[#0b1f3a] px-6 py-4 font-tactical text-sm font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#2563eb]">
-                <ShoppingCart size={16} /> Buy on Amazon
+                <ShoppingCart size={16} /> Paperback on Amazon
               </a>
-              <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 border border-[#91a8c0] bg-white px-6 py-4 font-tactical text-sm font-bold uppercase tracking-[0.12em] text-[#0b1f3a] transition-colors hover:border-[#2563eb]">
-                Talk with Malik <ArrowRight size={16} />
+              <a href="#digital" className="inline-flex items-center justify-center gap-2 border border-[#91a8c0] bg-white px-6 py-4 font-tactical text-sm font-bold uppercase tracking-[0.12em] text-[#0b1f3a] transition-colors hover:border-[#2563eb]">
+                <Download size={16} /> Free digital copy
               </a>
             </div>
+            <p className="mt-4 font-body text-sm text-[#526b86]">
+              Also on <a href={BOOK_BUY_URL} target="_blank" rel="noopener noreferrer" className="font-bold text-[#2563eb] underline-offset-4 hover:underline">Kindle</a>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* THREE WAYS TO READ IT */}
+      <section className="bg-white px-5 py-20 sm:px-7 lg:py-28">
+        <div className="mx-auto max-w-6xl">
+          <div className="mx-auto max-w-3xl text-center">
+            <Kicker>Three ways to read it</Kicker>
+            <h2 className="font-display text-3xl font-black leading-tight text-[#0b1f3a] sm:text-5xl">
+              Paperback, Kindle, or the free digital copy
+            </h2>
+            <p className="mx-auto mt-6 max-w-2xl font-body text-lg leading-relaxed text-[#526b86]">
+              The paperback is on Amazon. If you'd rather read on a screen, there's a Kindle edition. Or get the
+              digital copy below. It's free, and it's yours to keep.
+            </p>
+          </div>
+          <div className="mt-12 grid gap-5 md:grid-cols-3">
+            {WAYS.map((way) => {
+              const external = way.href.startsWith("http");
+              return (
+                <div key={way.tag} className="flex flex-col border border-[#dbe7f5] bg-[#f8fbff] p-7">
+                  <div className="flex items-center justify-between">
+                    <span className="font-tactical text-xs font-bold uppercase tracking-[0.14em] text-[#2563eb]">{way.tag}</span>
+                    <span className="text-[#b8892e]">{way.icon}</span>
+                  </div>
+                  <h3 className="mt-6 font-display text-2xl font-bold text-[#0b1f3a]">{way.title}</h3>
+                  <p className="mt-3 flex-1 font-body leading-relaxed text-[#526b86]">{way.body}</p>
+                  <a
+                    href={way.href}
+                    {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className="mt-7 inline-flex items-center justify-center gap-2 bg-[#0b1f3a] px-5 py-3.5 font-tactical text-xs font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#2563eb]"
+                  >
+                    {way.cta} <ArrowRight size={14} />
+                  </a>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -122,19 +205,20 @@ export default function SimpleBook() {
         <div className="mx-auto max-w-4xl text-center">
           <Kicker>Why this book exists</Kicker>
           <h2 className="font-display text-3xl font-black leading-tight text-[#0b1f3a] sm:text-5xl">
-            Written to be understood, not to sell you something.
+            Why I wrote this guide
           </h2>
           <p className="mx-auto mt-7 max-w-3xl font-body text-lg leading-relaxed text-[#526b86]">
             {BOOK_PITCH}
           </p>
           <blockquote className="mx-auto mt-10 max-w-3xl border-l-2 border-[#b8892e] py-1 pl-7 text-left">
             <p className="font-display text-xl font-bold leading-snug text-[#0b1f3a]">
-              “Some people in this industry give this product a nickname and never tell you what it
-              actually is. You end up three chapters in, excited about something, and you still
-              don't know what you're buying. We're not doing that.”
+              “My first policy was designed for the death benefit instead of cash value. Once I
+              understood what I had bought, I canceled that policy, and went looking for answers. I
+              don't want anybody else buying a policy the way I did the first time. That's why I put
+              this guide together.”
             </p>
             <p className="mt-4 font-tactical text-xs font-bold uppercase tracking-[0.12em] text-[#2563eb]">
-              — Opening page
+              — Malik East, Before You Read This
             </p>
           </blockquote>
         </div>
@@ -149,8 +233,8 @@ export default function SimpleBook() {
               What's inside
             </h2>
             <p className="mt-5 font-body text-lg leading-relaxed text-[#526b86]">
-              Structured like a real owner's manual — including the troubleshooting chapter most
-              books in this category leave out.
+              Ten chapters, in the order you'd want to learn it, then a glossary of every term and the
+              important disclosures.
             </p>
           </div>
           <div className="mt-12 grid gap-5 md:grid-cols-2">
@@ -176,8 +260,8 @@ export default function SimpleBook() {
               Including when the answer is no
             </h2>
             <p className="mt-5 font-body text-lg leading-relaxed text-[#526b86]">
-              “Nobody puts a lawnmower engine in a sedan.” A real manual tells you what a product
-              is for — and what it isn't.
+              “There's no shame in buying term insurance. It's the right answer for a lot of
+              people.” The book tells you who this product is for, and who it isn't for.
             </p>
           </div>
 
@@ -225,13 +309,13 @@ export default function SimpleBook() {
             How your agent is paid
           </h2>
           <p className="mx-auto mt-7 max-w-3xl font-body text-lg leading-relaxed text-white/75">
-            “Most manuals don't have this chapter. This one does, because you cannot evaluate
-            advice without knowing how the person giving it is compensated.”
+            “You can't judge advice well without knowing how the person giving it gets paid, so
+            this guide covers it.”
           </p>
           <p className="mx-auto mt-5 max-w-3xl font-body leading-relaxed text-white/60">
-            The book explains why a policy designed for cash accumulation typically pays the agent
-            less than the alternative — and tells readers to ask any agent, including the author,
-            that question directly.
+            The book explains why a policy designed for cash value usually pays the agent a smaller
+            commission per premium dollar, and tells you to ask any agent what they earn on what
+            they're proposing. Malik's agency answers that question whenever you ask.
           </p>
         </div>
       </section>
@@ -246,7 +330,7 @@ export default function SimpleBook() {
             <Kicker>The author</Kicker>
             <h2 className="font-display text-3xl font-black leading-tight text-[#0b1f3a] sm:text-4xl">Malik East</h2>
             <p className="mt-2 font-tactical text-xs font-bold uppercase tracking-[0.12em] text-[#2563eb]">
-              The Flow · Founder, 7Band Financial Agency · Licensed Life Insurance Agent
+              The Flow · Founder, 7Band Financial Agency · Licensed Life Insurance Agent in Mississippi and Texas
             </p>
             <div className="mt-7 space-y-5 font-body text-lg leading-relaxed text-[#526b86]">
               <p>
@@ -267,25 +351,55 @@ export default function SimpleBook() {
         </div>
       </section>
 
-      {/* BUY */}
-      <section className="bg-[#edf5ff] px-5 py-20 sm:px-7 lg:py-28">
+      {/* FREE DIGITAL COPY */}
+      <section id="digital" className="scroll-mt-24 bg-[#edf5ff] px-5 py-20 sm:px-7 lg:py-28">
         <div className="mx-auto max-w-3xl text-center">
-          <BookOpen size={30} className="mx-auto text-[#2563eb]" />
-          <h2 className="mt-6 font-display text-3xl font-black text-[#0b1f3a] sm:text-5xl">
-            Get your copy
+          <Kicker>Free digital copy</Kicker>
+          <h2 className="font-display text-3xl font-black text-[#0b1f3a] sm:text-5xl">
+            Send me the digital copy
           </h2>
           <p className="mx-auto mt-5 max-w-2xl font-body text-lg leading-relaxed text-[#526b86]">
-            The American Money Tree is out now on Amazon. Read it first, then bring your
-            questions to a free 30-minute strategy session with Malik.
+            Name and email, and the download is on the next page. I'll email you the link too, so you have it
+            later. No list-building games, no drip campaign.
           </p>
-          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-            <a href={BOOK_BUY_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 bg-[#0b1f3a] px-8 py-5 font-tactical text-sm font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#2563eb]">
-              <ShoppingCart size={16} /> Buy on Amazon
-            </a>
-            <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 border border-[#91a8c0] bg-white px-8 py-5 font-tactical text-sm font-bold uppercase tracking-[0.12em] text-[#0b1f3a] transition-colors hover:border-[#2563eb]">
-              Talk with Malik <ArrowRight size={16} />
-            </a>
+          <div className="mx-auto mt-8 max-w-xl border border-[#dbe7f5] bg-white p-4 text-left sm:p-6">
+            <iframe
+              src={BOOK_FREE_FORM_URL}
+              style={{ width: "100%", height: "491px", border: "none", borderRadius: "8px" }}
+              id={`inline-${BOOK_FREE_FORM_ID}`}
+              data-layout="{'id':'INLINE'}"
+              data-trigger-type="alwaysShow"
+              data-trigger-value=""
+              data-activation-type="alwaysActivated"
+              data-activation-value=""
+              data-deactivation-type="neverDeactivate"
+              data-deactivation-value=""
+              data-form-name="7Band | Free Book - Digital Copy"
+              data-height="491"
+              data-layout-iframe-id={`inline-${BOOK_FREE_FORM_ID}`}
+              data-form-id={BOOK_FREE_FORM_ID}
+              data-cookie-consent="true"
+              data-cookie-consent-provider="auto"
+              title="7Band | Free Book - Digital Copy"
+            />
           </div>
+          <p className="mt-4 font-body text-sm text-[#526b86]">
+            One quick "I'm not a robot" check, then the download page.
+          </p>
+        </div>
+      </section>
+
+      {/* QUESTIONS */}
+      <section className="bg-white px-5 py-20 sm:px-7 lg:py-24">
+        <div className="mx-auto max-w-3xl text-center">
+          <h2 className="font-display text-3xl font-black text-[#0b1f3a] sm:text-4xl">Questions the book raises?</h2>
+          <p className="mx-auto mt-5 max-w-2xl font-body text-lg leading-relaxed text-[#526b86]">
+            Bring them to a free 30-minute strategy session with Malik. Just answers, and an honest look at whether
+            this fits you.
+          </p>
+          <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex items-center justify-center gap-2 bg-[#0b1f3a] px-8 py-5 font-tactical text-sm font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#2563eb]">
+            Talk with Malik <ArrowRight size={16} />
+          </a>
         </div>
       </section>
 

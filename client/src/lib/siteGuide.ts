@@ -158,5 +158,6 @@ export const GUIDE_BUTTONS: GuideButton[] = [
   },
   { label: "View the Roadmap", does: "Opens the Roadmap." },
   { label: "Meet Malik East", does: "Opens the About page." },
-  { label: "Buy on Amazon", does: "Opens The American Money Tree on Amazon in a new tab." },
+  { label: "Paperback on Amazon · Get it on Kindle", does: "Open The American Money Tree on Amazon in a new tab." },
+  { label: "Free digital copy", does: "Jumps to the form for a free PDF copy of the book: name and email, then the download page." },
 ];

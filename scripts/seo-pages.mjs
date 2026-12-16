@@ -54,7 +54,9 @@ for (const [alias, target] of [["/privacy", "/privacy-policy"], ["/terms", "/ter
 }
 
 const today = new Date().toISOString().slice(0, 10);
+// Pages marked "hidden" (the free-book download page) stay out of the sitemap.
 const urls = Object.keys(meta.pages)
+  .filter((p) => !meta.pages[p].hidden)
   .map((p) => `  <url><loc>${meta.site}${p === "/" ? "/" : p}</loc><lastmod>${today}</lastmod></url>`)
   .join("\n");
 writeFileSync(
