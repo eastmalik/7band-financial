@@ -1,9 +1,7 @@
 /**
  * Details for "The American Money Tree".
  *
- * Both Player 1 and Simple View read from here so the two versions of the
- * book page never drift apart. Update these values as the book moves
- * through review and toward release.
+ * The book page reads from here. Published December 2026, sold on Amazon.
  */
 
 export const BOOK_TITLE = "The American Money Tree";
@@ -13,14 +11,11 @@ export const BOOK_AUTHOR = "Malik East";
 
 export const BOOK_COVER = "/manus-storage/american-money-tree-cover.png";
 
-/** Shown as the release status. Change when a date is confirmed. */
-export const BOOK_STATUS = "In final review · Release date to be announced";
+/** Shown under the title. */
+export const BOOK_STATUS = "Available now on Amazon";
 
-/** Where "notify me" goes until a signup form is connected. */
-export const BOOK_NOTIFY_MAILTO =
-  "mailto:malik@7bandfinancialagency.com" +
-  "?subject=Notify%20me%20-%20The%20American%20Money%20Tree" +
-  "&body=Please%20let%20me%20know%20when%20The%20American%20Money%20Tree%20is%20released.%0A%0AName%3A%0A";
+/** The book's Amazon page (every "Buy on Amazon" button). */
+export const BOOK_BUY_URL = "https://www.amazon.com/dp/B0HWCJB25M";
 
 export const BOOK_PITCH =
   "Most explanations of this product are written to sell it. This one is " +
