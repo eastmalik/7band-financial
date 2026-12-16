@@ -6,6 +6,6 @@
 - Book a free 30-minute strategy session: https://api.leadconnectorhq.com/widget/bookings/7band-30-minute-strategy-session
 - Phone: (678) 325-4094 · Email: malik@7bandfinancialagency.com
 - THE FLOW, the free webinar from the 7Band family: https://theflow.7bandfinancialagency.com
-- Malik's book, The American Money Tree: A Plain-Language Owner's Manual for Indexed Universal Life Insurance (out now on Amazon): https://www.amazon.com/dp/B0HWCJB25M
+- Malik's book, The American Money Tree: An Owner's Guide to Indexed Universal Life Insurance. Paperback and Kindle on Amazon (https://www.amazon.com/dp/B0HWCJB25M), or a free digital copy from the Book page (https://www.7bandfinancialagency.com/the-book)
 
 Education only, not personal financial, tax or legal advice. Life insurance coverage is subject to underwriting and carrier approval. Results are not guaranteed.

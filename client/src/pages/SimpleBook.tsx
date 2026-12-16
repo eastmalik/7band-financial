@@ -205,19 +205,20 @@ export default function SimpleBook() {
         <div className="mx-auto max-w-4xl text-center">
           <Kicker>Why this book exists</Kicker>
           <h2 className="font-display text-3xl font-black leading-tight text-[#0b1f3a] sm:text-5xl">
-            Written to be understood, not to sell you something.
+            Why I wrote this guide
           </h2>
           <p className="mx-auto mt-7 max-w-3xl font-body text-lg leading-relaxed text-[#526b86]">
             {BOOK_PITCH}
           </p>
           <blockquote className="mx-auto mt-10 max-w-3xl border-l-2 border-[#b8892e] py-1 pl-7 text-left">
             <p className="font-display text-xl font-bold leading-snug text-[#0b1f3a]">
-              “Some people in this industry give this product a nickname and never tell you what it
-              actually is. You end up three chapters in, excited about something, and you still
-              don't know what you're buying. We're not doing that.”
+              “My first policy was designed for the death benefit instead of cash value. Once I
+              understood what I had bought, I canceled that policy, and went looking for answers. I
+              don't want anybody else buying a policy the way I did the first time. That's why I put
+              this guide together.”
             </p>
             <p className="mt-4 font-tactical text-xs font-bold uppercase tracking-[0.12em] text-[#2563eb]">
-              — Opening page
+              — Malik East, Before You Read This
             </p>
           </blockquote>
         </div>
@@ -232,8 +233,8 @@ export default function SimpleBook() {
               What's inside
             </h2>
             <p className="mt-5 font-body text-lg leading-relaxed text-[#526b86]">
-              Structured like a real owner's manual — including the troubleshooting chapter most
-              books in this category leave out.
+              Ten chapters, in the order you'd want to learn it, then a glossary of every term and the
+              important disclosures.
             </p>
           </div>
           <div className="mt-12 grid gap-5 md:grid-cols-2">
@@ -259,8 +260,8 @@ export default function SimpleBook() {
               Including when the answer is no
             </h2>
             <p className="mt-5 font-body text-lg leading-relaxed text-[#526b86]">
-              “Nobody puts a lawnmower engine in a sedan.” A real manual tells you what a product
-              is for — and what it isn't.
+              “There's no shame in buying term insurance. It's the right answer for a lot of
+              people.” The book tells you who this product is for, and who it isn't for.
             </p>
           </div>
 
@@ -308,13 +309,13 @@ export default function SimpleBook() {
             How your agent is paid
           </h2>
           <p className="mx-auto mt-7 max-w-3xl font-body text-lg leading-relaxed text-white/75">
-            “Most manuals don't have this chapter. This one does, because you cannot evaluate
-            advice without knowing how the person giving it is compensated.”
+            “You can't judge advice well without knowing how the person giving it gets paid, so
+            this guide covers it.”
           </p>
           <p className="mx-auto mt-5 max-w-3xl font-body leading-relaxed text-white/60">
-            The book explains why a policy designed for cash accumulation typically pays the agent
-            less than the alternative — and tells readers to ask any agent, including the author,
-            that question directly.
+            The book explains why a policy designed for cash value usually pays the agent a smaller
+            commission per premium dollar, and tells you to ask any agent what they earn on what
+            they're proposing. Malik's agency answers that question whenever you ask.
           </p>
         </div>
       </section>
@@ -329,7 +330,7 @@ export default function SimpleBook() {
             <Kicker>The author</Kicker>
             <h2 className="font-display text-3xl font-black leading-tight text-[#0b1f3a] sm:text-4xl">Malik East</h2>
             <p className="mt-2 font-tactical text-xs font-bold uppercase tracking-[0.12em] text-[#2563eb]">
-              The Flow · Founder, 7Band Financial Agency · Licensed Life Insurance Agent
+              The Flow · Founder, 7Band Financial Agency · Licensed Life Insurance Agent in Mississippi and Texas
             </p>
             <div className="mt-7 space-y-5 font-body text-lg leading-relaxed text-[#526b86]">
               <p>
@@ -364,7 +365,7 @@ export default function SimpleBook() {
           <div className="mx-auto mt-8 max-w-xl border border-[#dbe7f5] bg-white p-4 text-left sm:p-6">
             <iframe
               src={BOOK_FREE_FORM_URL}
-              style={{ width: "100%", height: "420px", border: "none", borderRadius: "0px" }}
+              style={{ width: "100%", height: "491px", border: "none", borderRadius: "8px" }}
               id={`inline-${BOOK_FREE_FORM_ID}`}
               data-layout="{'id':'INLINE'}"
               data-trigger-type="alwaysShow"
@@ -374,10 +375,12 @@ export default function SimpleBook() {
               data-deactivation-type="neverDeactivate"
               data-deactivation-value=""
               data-form-name="7Band | Free Book - Digital Copy"
-              data-height="420"
+              data-height="491"
               data-layout-iframe-id={`inline-${BOOK_FREE_FORM_ID}`}
               data-form-id={BOOK_FREE_FORM_ID}
-              title="Send me the digital copy"
+              data-cookie-consent="true"
+              data-cookie-consent-provider="auto"
+              title="7Band | Free Book - Digital Copy"
             />
           </div>
           <p className="mt-4 font-body text-sm text-[#526b86]">
