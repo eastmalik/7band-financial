@@ -17,6 +17,18 @@ export const BOOK_STATUS = "Available now on Amazon";
 /** The book's Amazon page (every "Buy on Amazon" button). */
 export const BOOK_BUY_URL = "https://www.amazon.com/dp/B0HWCJB25M";
 
+/** The free digital copy (PDF), served from client/public/downloads. */
+export const BOOK_PDF = "/downloads/The-American-Money-Tree-Malik-East.pdf";
+
+/**
+ * GoHighLevel form "7Band | Free Book - Digital Copy": name, email and a
+ * captcha. On submit it opens /book-download, and a workflow emails the
+ * PDF link. The page promises no drip campaign, so the workflow must not
+ * add people to any nurture sequence.
+ */
+export const BOOK_FREE_FORM_ID = "";
+export const BOOK_FREE_FORM_URL = `https://api.leadconnectorhq.com/widget/form/${BOOK_FREE_FORM_ID}`;
+
 export const BOOK_PITCH =
   "Most explanations of this product are written to sell it. This one is " +
   "written to be understood. It covers how the policy works, what it " +

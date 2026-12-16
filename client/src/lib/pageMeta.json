@@ -38,6 +38,11 @@
       "title": "The American Money Tree by Malik East | 7Band",
       "description": "Malik East's plain-language owner's manual for indexed universal life insurance, out now on Amazon: how it works, what it costs, who it suits and what can go wrong."
     },
+    "/book-download": {
+      "title": "Your free copy of The American Money Tree | 7Band",
+      "description": "Download your free digital copy of The American Money Tree by Malik East.",
+      "hidden": true
+    },
     "/privacy-policy": {
       "title": "Privacy Policy | 7Band Financial Agency",
       "description": "How 7Band Financial Agency collects, uses and protects your information, including text message consent."

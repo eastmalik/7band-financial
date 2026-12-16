@@ -33,10 +33,16 @@ const sections: LegalSection[] = [
           information you give us, such as your name, email address, phone number, and any details you choose to
           share.
         </p>
+        <p>
+          When you ask for the free digital copy of our book on the <Link href="/the-book">Book page</Link>, we
+          collect your name and email address and email you the download link. We don't add you to an email
+          sequence because you asked for the book.
+        </p>
         <p>We use this information to:</p>
         <ul>
           <li>respond to your inquiry and schedule your call;</li>
           <li>send confirmations, reminders, and updates about your strategy session;</li>
+          <li>send you the download link for the free digital copy of The American Money Tree, if you ask for it;</li>
           <li>provide the services you ask us for; and</li>
           <li>answer your questions and provide customer support.</li>
         </ul>
@@ -175,5 +181,5 @@ const sections: LegalSection[] = [
 ];
 
 export default function PrivacyPolicy() {
-  return <LegalPage title="Privacy Policy" lastUpdated="November 23, 2026" sections={sections} />;
+  return <LegalPage title="Privacy Policy" lastUpdated="December 16, 2026" sections={sections} />;
 }

@@ -35,7 +35,7 @@ jobs:
         run: |
           node scripts/prerender.mjs dist/public --site https://www.7bandfinancialagency.com \
             --llms scripts/llms-intro.md \
-            $(node -e 'console.log(Object.keys(require("./client/src/lib/pageMeta.json").pages).join(" "))')
+            $(node -e 'const p=require("./client/src/lib/pageMeta.json").pages; console.log(Object.keys(p).map(k=>p[k].hidden?"!"+k:k).join(" "))')
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist/public

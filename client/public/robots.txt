@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+# The free-book download page and the PDF are for people who asked for them.
+Disallow: /book-download
+Disallow: /downloads/
 
 Sitemap: https://www.7bandfinancialagency.com/sitemap.xml

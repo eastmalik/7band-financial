@@ -9,6 +9,7 @@ import { ViewModeProvider } from "./contexts/ViewModeContext";
 import { SimpleGameMap, SimpleHome, SimpleLesson, SimpleLifetimeLOC } from "./pages/SimpleViews";
 import SimpleAbout from "./pages/SimpleAboutReplacement";
 import SimpleBook from "./pages/SimpleBook";
+import SimpleBookDownload from "./pages/SimpleBookDownload";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsAndConditions from "./pages/TermsAndConditions";
 
@@ -24,6 +25,7 @@ function Router() {
       <Route path={"/lifetime-loc"} component={SimpleLifetimeLOC} />
       <Route path={"/about"} component={SimpleAbout} />
       <Route path={"/the-book"} component={SimpleBook} />
+      <Route path={"/book-download"} component={SimpleBookDownload} />
       <Route path={"/game-map"} component={SimpleGameMap} />
       <Route path={"/lesson-1"} component={() => <SimpleLesson lessonPath="/lesson-1" />} />
       <Route path={"/lesson-2"} component={() => <SimpleLesson lessonPath="/lesson-2" />} />
@@ -38,8 +40,8 @@ function Router() {
   );
 }
 
-/** Legal pages stay plain: no welcome guide on top of them. */
-const LEGAL_PATHS = ["/privacy-policy", "/privacy", "/terms-and-conditions", "/terms"];
+/** Legal pages and the free-book download page stay plain: no welcome guide on top of them. */
+const LEGAL_PATHS = ["/privacy-policy", "/privacy", "/terms-and-conditions", "/terms", "/book-download"];
 
 function SiteChrome() {
   const [location] = useLocation();
