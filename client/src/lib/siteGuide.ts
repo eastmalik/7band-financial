@@ -135,7 +135,7 @@ export const GUIDE_PAGES: GuidePage[] = [
   },
   { path: "/game-map", name: "Roadmap", what: "The full plan, step by step." },
   { path: "/about", name: "About", what: "Malik East, your guide." },
-  { path: "/the-book", name: "Book", what: "The American Money Tree." },
+  { path: "/the-book", name: "Book", what: "The American Money Tree, out now on Amazon." },
 ];
 
 export const GUIDE_BUTTONS: GuideButton[] = [
@@ -158,4 +158,5 @@ export const GUIDE_BUTTONS: GuideButton[] = [
   },
   { label: "View the Roadmap", does: "Opens the Roadmap." },
   { label: "Meet Malik East", does: "Opens the About page." },
+  { label: "Buy on Amazon", does: "Opens The American Money Tree on Amazon in a new tab." },
 ];

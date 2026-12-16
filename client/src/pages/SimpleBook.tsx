@@ -1,14 +1,14 @@
 import { useState } from "react";
 import { Link } from "wouter";
-import { ArrowRight, BookOpen, Check, Mail, Menu, X } from "lucide-react";
+import { ArrowRight, BookOpen, Check, Menu, ShoppingCart, X } from "lucide-react";
 import { BOOKING_URL, EVENT_LABEL, EVENT_URL } from "@/lib/links";
 import {
   BOOK_AUTHOR,
+  BOOK_BUY_URL,
   BOOK_CHAPTERS,
   BOOK_COVER,
   BOOK_DISCLOSURE,
   BOOK_GOOD_FIT,
-  BOOK_NOTIFY_MAILTO,
   BOOK_PITCH,
   BOOK_POOR_FIT,
   BOOK_STATUS,
@@ -95,7 +95,7 @@ export default function SimpleBook() {
             <img src={BOOK_COVER} alt={`${BOOK_TITLE} — book cover`} className="w-full object-contain" />
           </div>
           <div>
-            <Kicker>Coming soon</Kicker>
+            <Kicker>Out now</Kicker>
             <h1 className="font-display text-4xl font-black leading-[1.05] text-[#0b1f3a] sm:text-6xl">
               The American <span className="text-[#2563eb]">Money Tree</span>
             </h1>
@@ -106,8 +106,8 @@ export default function SimpleBook() {
               By {BOOK_AUTHOR} · {BOOK_STATUS}
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a href={BOOK_NOTIFY_MAILTO} className="inline-flex items-center justify-center gap-2 bg-[#0b1f3a] px-6 py-4 font-tactical text-sm font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#2563eb]">
-                <Mail size={16} /> Notify me at release
+              <a href={BOOK_BUY_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 bg-[#0b1f3a] px-6 py-4 font-tactical text-sm font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#2563eb]">
+                <ShoppingCart size={16} /> Buy on Amazon
               </a>
               <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 border border-[#91a8c0] bg-white px-6 py-4 font-tactical text-sm font-bold uppercase tracking-[0.12em] text-[#0b1f3a] transition-colors hover:border-[#2563eb]">
                 Talk with Malik <ArrowRight size={16} />
@@ -267,20 +267,25 @@ export default function SimpleBook() {
         </div>
       </section>
 
-      {/* NOTIFY */}
+      {/* BUY */}
       <section className="bg-[#edf5ff] px-5 py-20 sm:px-7 lg:py-28">
         <div className="mx-auto max-w-3xl text-center">
           <BookOpen size={30} className="mx-auto text-[#2563eb]" />
           <h2 className="mt-6 font-display text-3xl font-black text-[#0b1f3a] sm:text-5xl">
-            Be first to read it
+            Get your copy
           </h2>
           <p className="mx-auto mt-5 max-w-2xl font-body text-lg leading-relaxed text-[#526b86]">
-            The manuscript is in final review. Leave your name and you'll hear the day it's
-            released — no other mail, and nothing sold to you in the meantime.
+            The American Money Tree is out now on Amazon. Read it first, then bring your
+            questions to a free 30-minute strategy session with Malik.
           </p>
-          <a href={BOOK_NOTIFY_MAILTO} className="mt-8 inline-flex items-center justify-center gap-2 bg-[#0b1f3a] px-8 py-5 font-tactical text-sm font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#2563eb]">
-            <Mail size={16} /> Notify me at release
-          </a>
+          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+            <a href={BOOK_BUY_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 bg-[#0b1f3a] px-8 py-5 font-tactical text-sm font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#2563eb]">
+              <ShoppingCart size={16} /> Buy on Amazon
+            </a>
+            <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 border border-[#91a8c0] bg-white px-8 py-5 font-tactical text-sm font-bold uppercase tracking-[0.12em] text-[#0b1f3a] transition-colors hover:border-[#2563eb]">
+              Talk with Malik <ArrowRight size={16} />
+            </a>
+          </div>
         </div>
       </section>
 
