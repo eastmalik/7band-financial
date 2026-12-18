@@ -29,7 +29,7 @@ import {
 } from "lucide-react";
 
 const calendlyUrl = BOOKING_URL;
-const logoUrl = "/manus-storage/7band-logo-clean_7b539e21.png";
+const logoUrl = "/7band-logo.png";
 
 function SimpleKicker({ children }: { children: ReactNode }) {
   return (
@@ -76,7 +76,7 @@ function SimpleLayout({ children }: { children: ReactNode }) {
       <header className="fixed inset-x-0 top-0 z-50 border-b border-[#dbe7f5] bg-white/95 backdrop-blur-xl">
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-7 lg:px-8">
           <Link href="/" className="flex items-center gap-3" onClick={() => setMenuOpen(false)}>
-            <span className="simple-logo-shield"><img src={logoUrl} alt="7Band Financial Agency" className="h-full w-full object-contain mix-blend-multiply" /></span>
+            <img src={logoUrl} alt="7Band Financial Agency" className="h-11 w-11 shrink-0 object-contain" />
             <span className="font-display text-sm font-black tracking-[0.03em] text-[#0b1f3a] sm:text-base">
               7Band <span className="text-[#2563eb]">Financial</span>
             </span>
@@ -120,7 +120,7 @@ function SimpleLayout({ children }: { children: ReactNode }) {
         <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-[1.2fr_0.8fr_0.8fr]">
           <div>
             <div className="mb-4 flex items-center gap-3">
-              <span className="simple-logo-shield"><img src={logoUrl} alt="7Band Financial Agency" className="h-full w-full object-contain mix-blend-multiply" /></span>
+              <img src={logoUrl} alt="7Band Financial Agency" className="h-11 w-11 shrink-0 object-contain" />
               <span className="font-display text-sm font-bold">7Band Financial Agency</span>
             </div>
             <p className="max-w-sm font-tactical text-sm leading-relaxed tracking-wide text-white/70">A clear, people-first approach to credit education, life insurance, and long-term financial strategy.</p>

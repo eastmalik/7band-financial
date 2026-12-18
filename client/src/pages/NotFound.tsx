@@ -12,7 +12,7 @@ export default function NotFound() {
 
       <div className="relative z-10 w-full max-w-xl text-center">
         <img
-          src="/manus-storage/7band-logo-clean_7b539e21.png"
+          src="/7band-logo.png"
           alt="7Band Financial Agency"
           className="mx-auto mb-8 h-20 w-20 object-contain"
         />

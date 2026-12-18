@@ -82,9 +82,7 @@ export default function SimpleBook() {
       <header className="fixed inset-x-0 top-0 z-50 border-b border-[#dbe7f5] bg-white/95 backdrop-blur-xl">
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-7 lg:px-8">
           <Link href="/" className="flex items-center gap-3">
-            <span className="simple-logo-shield">
-              <img src="/manus-storage/7band-logo-clean_7b539e21.png" alt="7Band Financial Agency" className="h-full w-full object-contain mix-blend-multiply" />
-            </span>
+            <img src="/7band-logo.png" alt="7Band Financial Agency" className="h-11 w-11 shrink-0 object-contain" />
             <span className="font-display text-sm font-black tracking-[0.03em] text-[#0b1f3a] sm:text-base">
               7Band <span className="text-[#2563eb]">Financial</span>
             </span>
