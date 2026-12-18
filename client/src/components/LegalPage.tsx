@@ -28,7 +28,7 @@ export default function LegalPage({
       <header className="border-b border-[#c9a84c]/15">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-4">
           <Link href="/" className="flex items-center gap-3">
-            <img src="/manus-storage/7band-logo-clean_7b539e21.png" alt="7Band Financial Agency" className="h-9 w-9 object-contain" />
+            <img src="/7band-logo.png" alt="7Band Financial Agency" className="h-9 w-9 object-contain" />
             <span className="font-tactical text-sm font-bold uppercase tracking-wider">
               7Band <span className="text-[#c9a84c]">Financial</span>
             </span>
